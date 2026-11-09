@@ -1,3 +1,161 @@
+<!-- P10 PROFESSIONAL VISUAL INTRO START -->
+![Release Readiness System — hero banner](docs/readme/hero-banner.png)
+
+<div align="center">
+
+# Release Readiness System
+
+**From release planning to production sign-off — make shipping decisions visible, accountable, and testable.**
+
+**QA Portfolio · Project 10** · React + TypeScript · Node.js + Express · PostgreSQL
+
+**46 / 46 automated tests passing** · **6 / 6 suites** · **0 npm audit vulnerabilities at last check**
+
+[Explore the screens](#product-showcase) · [Features](#core-capabilities) · [Quality evidence](#quality-assurance) · [Local setup](#local-development) · [Full screenshot gallery](docs/FEATURE_SHOWCASE.md)
+
+</div>
+
+---
+
+## At a glance
+
+Release Readiness is a full-stack, role-aware dashboard for managing software launches. It helps teams plan releases, track required checklist items, surface blockers, collect QA/security/operations sign-offs, and record deployments across environments. Readiness rules protect production actions until the necessary gates are satisfied.
+
+| Release planning | Quality gates | Operational traceability |
+| :--- | :--- | :--- |
+| Status, version, target date, owner, filters | Required checklists, blockers, sign-offs | Deployment outcomes, activity history, attribution |
+
+## Product showcase
+
+![Release Readiness — dashboard, releases, readiness, blockers, deployments, and users](docs/readme/feature-showcase-collage.png)
+
+**Visuals:** the hero and collage are designed representations of the application. For unaltered UI evidence, see the [13 original screenshots](docs/FEATURE_SHOWCASE.md).
+
+## Core capabilities
+
+| Area | What it demonstrates |
+| :--- | :--- |
+| **Release dashboard** | Summary cards, status charts, at-risk work, upcoming releases, recent activity |
+| **Release lifecycle** | Create, edit, browse, filter, and transition releases with valid state checks |
+| **Readiness checklists** | Required tasks, assignees, completion attribution, readiness percentage |
+| **Blocker management** | Report, filter by severity/status, resolve with explanation, reopen |
+| **Sign-off gates** | QA, security, and operations approvals; no self-approval shortcuts |
+| **Deployment history** | Staging, UAT, production records; status, commit reference, outcome |
+| **Role-based access** | Administrator, manager, and engineer permissions |
+| **Audit history** | Actions tracked against users, releases, and deployment events |
+
+## Quality assurance
+
+| Verification | Last locally observed result |
+| :--- | :--- |
+| Automated API and business-rule tests | **46 passed / 46 total** across 6 Vitest suites |
+| TypeScript type checking | **Passed** |
+| Production frontend build | **Passed** |
+| Dependency vulnerability audit | **0 reported** at publication check |
+| Gitleaks pre-publish scan | **No leaks found** in checked snapshot and initial history |
+| Database isolation | Separate development/test database identities with safety guards |
+| Browser UI review | Login, dashboard, releases, details, blockers, deployments, and users rendered |
+
+These results document local verification on **9 November 2026**, not a live monitoring dashboard or a claim of permanent security. The 13 original feature screenshots provide additional evidence.
+
+**QA evidence:** [Test plan](docs/test-plan.md) · [Test cases](docs/test-cases.md) · [Test results](docs/test-results.md) · [Bug reports](docs/bug-reports.md) · [Known issues](docs/known-issues.md) · [Security notes](docs/security.md) · [API reference](docs/api.md)
+
+## Architecture and technology
+
+```text
+Browser (React + TypeScript + Vite)
+           |
+           | /api (local dev proxy)
+           v
+Node.js + Express REST API
+           |
+  Authentication / authorization
+  Release and readiness rules
+  Blockers and deployment modules
+           |
+           v
+PostgreSQL (dedicated development and test databases)
+```
+
+- **Frontend:** React, TypeScript, Vite, reusable pages and components.
+- **Backend:** Node.js, Express, TypeScript, Zod validation.
+- **Database:** PostgreSQL migrations, seed/demo data, isolated test database.
+- **Tests and security checks:** Vitest, TypeScript, npm audit, Gitleaks.
+
+## Roles and workflow
+
+| Role | Typical responsibilities |
+| :--- | :--- |
+| **Admin** | User administration, access control, permitted operational views |
+| **Manager** | Release coordination, sign-offs, deployment recording, blocker resolution |
+| **Engineer** | Assigned checklist work, raising blockers, authorized release views |
+
+A typical path is **Draft → In progress → readiness gates satisfied → approved deployment → Released**, with invalid transitions rejected by the application rules.
+
+## Local development
+
+**Prerequisites:** Node.js, npm, PostgreSQL, and project-specific local configuration. This repository is **private** and the application is intended to be run locally; no hosted production endpoint is supplied here.
+
+1. Install dependencies using `npm ci`.
+2. Copy `.env.example` to a private `.env`, then configure `DATABASE_URL`, `TEST_DATABASE_URL`, `SESSION_SECRET`, and a strong `ADMIN_PASSWORD` for local demo seeding.
+3. Provision the dedicated PostgreSQL development/test databases and restricted login roles required by `server/db/identity-guard.ts`. The guard checks **database name, login role, 127.0.0.1 and port 5432**; do not point migration, seed, or test commands at an unrelated database.
+4. Run development migrations and optional demo seed only after verifying those database identities.
+5. Start API and UI in separate terminals.
+
+```powershell
+npm ci
+npm run typecheck
+npm run build
+npm run migrate
+npm run seed
+npm run dev:server
+```
+
+In a **second terminal**:
+
+```powershell
+npm run dev:client -- --host 127.0.0.1 --strictPort
+```
+
+The API defaults to `127.0.0.1:3010`; the UI is configured for `127.0.0.1:5180`. If that port is occupied by another local project, use `--port 5188` for the frontend and keep the backend running.
+
+To run automated tests against the isolated test database:
+
+```powershell
+npm test
+```
+
+> **Safety:** Tests recreate the configured **test database schema**. Demo seed operations modify only the configured **development database**. Never run these commands against databases containing important data. Keep `.env` private, and never paste local credentials into issues or commits.
+
+## Repository map
+
+```text
+client/                React frontend
+server/                Express API, business rules, database code, tests
+migrations/            PostgreSQL schema migrations
+scripts/               Local development and utility scripts
+docs/                  QA evidence, API guide, screenshot gallery
+docs/readme/           README hero and collage
+README.md              Project overview and technical documentation
+LICENSE                MIT License
+```
+
+## Documentation and license
+
+- [Full 13-image feature gallery](docs/FEATURE_SHOWCASE.md)
+- [QA test plan](docs/test-plan.md) and [results](docs/test-results.md)
+- [API documentation](docs/api.md) and [security documentation](docs/security.md)
+- [MIT License](LICENSE)
+
+---
+
+## Detailed project documentation
+
+<details>
+<summary><strong>Expand the original project README (preserved in full)</strong></summary>
+
+<!-- P10 ORIGINAL README PRESERVED BELOW -->
+
 # Release Readiness Dashboard (Portfolio Project 10)
 
 A full-stack release management board: plan releases, work a readiness checklist,
@@ -136,3 +294,5 @@ and responsive UI screenshots.
 ## License
 
 This project is distributed under the [MIT License](LICENSE).
+
+</details>
